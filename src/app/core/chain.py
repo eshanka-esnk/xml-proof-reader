@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from langchain_core.runnables import RunnableSerializable
 from langchain_core.output_parsers import StrOutputParser
+from typing import Callable
 from src.app.helpers.chain_helpers import get_retriever, get_llm, get_prompt_template, format_docs, clean_llm_output
 
 
@@ -19,7 +20,14 @@ def get_annotation_chain(retriever, llm, prompt) -> RunnableSerializable:
     )
     return chain
 
-def analyze_text(text: str, lang: str = "en") -> str:
-    chain = get_annotation_chain(get_retriever(), get_llm(), get_prompt_template())
-    result = chain.invoke({"text": text, "lang": lang})
-    return clean_llm_output(result)
+def analyser() -> Callable[[str, str], str]:
+    retriever = get_retriever()
+    llm = get_llm()
+    prompt = get_prompt_template()
+    chain = get_annotation_chain(retriever, llm, prompt)
+    
+    def analyse(text: str, lang: str = "en") -> str:
+        result = chain.invoke({"text": text, "lang": lang})
+        return clean_llm_output(result)
+        
+    return analyse

@@ -10,10 +10,18 @@ from src.app.prompts.prompt import system_prompt
 
 def get_retriever() -> VectorStoreRetriever:
     db_dir = os.getenv("CHROMA_DB_DIR")
-    embedding_model = os.getenv("EMBEDDING_MODEL_NAME")
-    embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
-    vectorstore = Chroma(persist_directory=db_dir, embedding_function=embeddings)
-    return vectorstore.as_retriever(search_kwargs={"k": 5})
+    if not db_dir or not os.path.exists(db_dir):
+        raise FileNotFoundError(
+            f"ChromaDB directory '{db_dir}' not found. Please run 'python -m src.main ingest' first."
+        )
+    
+    try:
+        embedding_model = os.getenv("EMBEDDING_MODEL_NAME")
+        embeddings = GoogleGenerativeAIEmbeddings(model=embedding_model)
+        vectorstore = Chroma(persist_directory=db_dir, embedding_function=embeddings)
+        return vectorstore.as_retriever(search_kwargs={"k": 5})
+    except Exception as e:
+        raise RuntimeError(f"Failed to initialize retriever. Ensure your GEMINI_API_KEY is valid. Details: {e}")
 
 def get_llm() -> ChatGoogleGenerativeAI:
     model_name = os.getenv("GEMINI_MODEL_NAME")

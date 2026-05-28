@@ -58,3 +58,15 @@ uv run python -m src.main process src/sample/example_input.xml --lang en
 - **Vector DB**: ChromaDB
 - **Orchestration**: LangChain
 - **XML Parsing**: `lxml` (used over standard ElementTree to guarantee exact formatting preservation when rewriting sub-nodes).
+
+## AI usage Declaration
+
+I did use AI when creating this project; Listed are where it was used.
+
+- Creation of the pytest unit test suite.
+- Creation of some parts of the readme.md file.
+- Copilot Code auto complete was anabled.
+
+## Author
+
+- Eshanka Ruhunuhewa, 2026

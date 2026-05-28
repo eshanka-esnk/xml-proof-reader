@@ -12,6 +12,8 @@ dependencies = [
     "langchain-community>=0.4.2",
     "langchain-google-genai>=4.2.3",
     "lxml>=6.1.1",
+    "psutil>=7.2.2",
     "pypdf>=6.12.2",
     "python-dotenv>=1.2.2",
+    "ruff>=0.15.15",
 ]

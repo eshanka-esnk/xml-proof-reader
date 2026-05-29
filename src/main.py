@@ -7,6 +7,7 @@ from src.app.core.ingest import ingest_style_guide
 from src.app.core.parser import process_xml_file
 from dotenv import load_dotenv
 
+
 load_dotenv()
 
 @click.group()
@@ -14,7 +15,7 @@ def cli():
     pass
 
 @cli.command()
-def ingest():
+def ingest() -> None:
     click.echo("Starting ingestion process...")
     tracemalloc.start()
     start_time = time.time()
@@ -23,11 +24,9 @@ def ingest():
         db_dir = os.getenv("CHROMA_DB_DIR")
         embedding_model = os.getenv("EMBEDDING_MODEL_NAME")
         ingest_style_guide(pdf_path, db_dir, embedding_model)
-        
         end_time = time.time()
         _, peak_mem = tracemalloc.get_traced_memory()
         tracemalloc.stop()
-        
         click.echo("Ingestion completed successfully.")
         click.echo(f"\n--- Performance Metrics ---")
         click.echo(f"Time elapsed: {end_time - start_time:.2f} seconds")
@@ -40,26 +39,28 @@ def ingest():
 @cli.command()
 @click.argument("input_file", type=click.Path(exists=True))
 @click.option("--lang", default="en", help="Language tag in BCP-47 format (e.g. en, fr)")
-def process(input_file, lang):
+def process(input_file: str, lang: str) -> None:
     """
-    Process an XML file against the style guide.
+    Process an XML file to identify and annotate errors based on the style guide. 
+    The output will be saved as a new XML file with '.corrected' appended to the original filename.
 
-    INPUT_FILE: The path to the XML file to analyze.
+    Args:
+        input_file: The path to the XML file to analyze.
+        lang: The language tag in BCP-47 format.
+
+    Returns:
+        None.
     """
     input_path, input_ext = os.path.splitext(input_file)
     output_file = f"{input_path}.corrected{input_ext}"
     click.echo(f"Processing '{input_file}' -> '{output_file}' [Language: {lang}]...")
-    
     tracemalloc.start()
     start_time = time.time()
-    
     try:
         process_xml_file(input_file, output_file, lang)
-        
         end_time = time.time()
         _, peak_mem = tracemalloc.get_traced_memory()
         tracemalloc.stop()
-        
         click.echo("Processing completed successfully.")
         click.echo(f"\n--- Performance Metrics ---")
         click.echo(f"Time elapsed: {end_time - start_time:.2f} seconds")

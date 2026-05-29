@@ -48,6 +48,12 @@ Process an XML file using the `process` command. The tool will automatically gen
 uv run python -m src.main process src/sample/example_input.xml --lang en
 ```
 
+### 3. Run Tests
+You can run the full test suite using `pytest`. The `pythonpath` is automatically configured in `pyproject.toml`.
+```bash
+uv run pytest test/ -v
+```
+
 **Options:**
 - `--lang`: BCP-47 language tag to switch the proofreading language (default is `en`).
 
@@ -65,7 +71,7 @@ I did use AI when creating this project; Listed are where it was used.
 
 - Creation of the pytest unit test suite.
 - Creation of some parts of the readme.md file.
-- Copilot Code auto complete was anabled.
+- Copilot Code auto complete was enabled.
 
 ## Author
 

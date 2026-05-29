@@ -1,6 +1,6 @@
 import lxml.etree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from src.app.core.chain import analyser
+from src.app.core.analyse import analyser
 from src.app.helpers.parser_helpers import get_text_elements, replace_element_content, process_task
 
 
